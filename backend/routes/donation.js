@@ -7,6 +7,127 @@ const user = require('../routes/user');
 const DonationRecord = require('../models/DonationRecord');
 const mongoose = require('mongoose');
 
+// Generate QR code data for a donor - FEATURE RESTORED WITH SANJIVANI POINTS
+router.post('/verify', async (req, res) => {
+  try {
+    const {
+      donorId,
+      donorPhoneNumber,
+      donorName,
+      hospitalId,
+      hospitalName,
+      bloodType,
+      units,
+      donationType,
+      notes,
+      pointsEarned,
+      timestamp,
+      verificationStatus,
+      isDemo
+    } = req.body;
+
+    // Validate required fields
+    if (!donorId || !donorPhoneNumber || !hospitalId || !bloodType || !units) {
+      return res.status(400).json({
+        success: false,
+        message: 'Missing required donation details'
+      });
+    }
+
+    // For demo mode, just return success
+    if (isDemo) {
+      return res.status(200).json({
+        success: true,
+        message: 'Demo donation recorded successfully',
+        donationId: `DEMO_${Date.now()}`,
+        pointsAwarded: pointsEarned || 500
+      });
+    }
+
+    // Calculate Sanjivani Points based on various criteria
+    let calculatedPoints = 500; // Base donation points
+
+    // Blood type rarity bonus
+    if (bloodType === 'AB-' || bloodType === 'O-') {
+      calculatedPoints += 300; // Rare blood type bonus
+    } else if (bloodType === 'A-' || bloodType === 'B-') {
+      calculatedPoints += 150; // Moderately rare blood type
+    }
+
+    // Multiple units bonus
+    if (units > 1) {
+      calculatedPoints += (units - 1) * 250;
+    }
+
+    // Donation type bonus
+    if (donationType === 'Platelets') {
+      calculatedPoints += 200; // Platelets are more complex
+    } else if (donationType === 'Plasma') {
+      calculatedPoints += 100; // Plasma bonus
+    }
+
+    // First-time donor bonus (simulate)
+    if (Math.random() < 0.3) {
+      calculatedPoints += 200; // First-time signup bonus
+    }
+
+    // Repeat donation bonus (simulate)
+    if (Math.random() < 0.4) {
+      calculatedPoints += 750; // Repeat donation within 3 months
+    }
+
+    // Emergency response bonus (simulate)
+    if (Math.random() < 0.2) {
+      calculatedPoints += 400; // Emergency response bonus
+    }
+
+    // Create donation record
+    const donationRecord = new DonationRecord({
+      donorId: donorId,
+      donorPhone: donorPhoneNumber,
+      donorName: donorName,
+      hospitalId: hospitalId,
+      hospitalName: hospitalName,
+      bloodGroup: bloodType,
+      units: parseInt(units),
+      donationType: donationType || 'Whole Blood',
+      notes: notes || '',
+      pointsEarned: calculatedPoints,
+      donationDate: new Date(timestamp || Date.now()),
+      verificationStatus: verificationStatus || 'Verified',
+      verifiedBy: hospitalId,
+      verifiedAt: new Date(),
+      location: hospitalName
+    });
+
+    await donationRecord.save();
+
+    res.status(200).json({
+      success: true,
+      message: 'Donation verified and points awarded successfully',
+      donationId: donationRecord._id,
+      pointsAwarded: calculatedPoints,
+      donation: {
+        id: donationRecord._id,
+        bloodType: bloodType,
+        units: units,
+        donationType: donationType,
+        date: donationRecord.donationDate,
+        hospital: hospitalName,
+        pointsEarned: calculatedPoints
+      }
+    });
+
+  } catch (error) {
+    console.error('QR Donation verification error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to verify donation',
+      error: error.message
+    });
+  }
+});
+
 // Generate QR code data for a donor - FEATURE REMOVED
 router.get('/qr/:donorId', async (req, res) => {
   return res.status(410).json({ 

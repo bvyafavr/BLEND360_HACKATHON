@@ -29,7 +29,7 @@ export default function LoginScreen({ navigation }) {
 
     setLoading(true);
     try {
-      const response = await axios.post('http://172.20.10.3:5004/api/auth/send-otp', 
+      const response = await axios.post('http://172.16.45.196:5004/api/auth/send-otp', 
  {
         phoneNumber,
         name,

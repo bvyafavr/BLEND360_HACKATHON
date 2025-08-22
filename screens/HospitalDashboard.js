@@ -182,7 +182,7 @@ export default function HospitalDashboard({ navigation, route }) {
       queryParams = `city=${encodeURIComponent(city)}`;
     }
 
-    const res = await fetch(`http://172.20.10.3:5004/api/blood-requests/nearby?${queryParams}`);
+    const res = await fetch(`http://172.16.45.196:5004/api/blood-requests/nearby?${queryParams}`);
     const data = await res.json();
     setPatients(data.requests || []);
   };
@@ -325,6 +325,16 @@ export default function HospitalDashboard({ navigation, route }) {
       <StatusBar barStyle="light-content" backgroundColor="#000" />
       <Text style={styles.header}>Hospital Dashboard</Text>
       <Text style={styles.subtitle}>{user.hospitalName || 'Hospital'}</Text>
+      
+      {/* QR Scanner Quick Access */}
+      <TouchableOpacity 
+        style={styles.qrScannerButton}
+        onPress={() => navigation.navigate('HospitalQRScanner')}
+      >
+        <Text style={styles.qrScannerIcon}>📱</Text>
+        <Text style={styles.qrScannerText}>Scan Donor QR Code</Text>
+        <Text style={styles.qrScannerSubtext}>Verify donation & award points</Text>
+      </TouchableOpacity>
       
       {/* Tab Navigation */}
       <View style={styles.tabContainer}>
@@ -495,5 +505,34 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 40,
     fontSize: 16,
+  },
+  qrScannerButton: {
+    backgroundColor: '#18181a',
+    borderRadius: 16,
+    padding: 20,
+    marginBottom: 20,
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: '#c0392b',
+    shadowColor: '#c0392b',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 8,
+  },
+  qrScannerIcon: {
+    fontSize: 40,
+    marginBottom: 8,
+  },
+  qrScannerText: {
+    color: '#fff',
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: 4,
+  },
+  qrScannerSubtext: {
+    color: '#ccc',
+    fontSize: 14,
+    textAlign: 'center',
   },
 });

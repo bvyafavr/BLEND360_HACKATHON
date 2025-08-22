@@ -94,7 +94,7 @@ export default function DonorDashboard({ navigation, route }) {
         queryParams = `city=${encodeURIComponent(city)}`;
       }
       
-      const res = await fetch(`http://172.20.10.3:5004/api/blood-requests/nearby?${queryParams}`);
+      const res = await fetch(`http://172.16.45.196:5004/api/blood-requests/nearby?${queryParams}`);
       const data = await res.json();
       setRequests(data.requests || []);
       setError(null);
@@ -124,10 +124,10 @@ export default function DonorDashboard({ navigation, route }) {
       <View style={styles.buttonGrid}>
         <TouchableOpacity 
           style={styles.gridButton}
-          onPress={() => navigation.navigate('MyDonations')}
+          onPress={() => navigation.navigate('QRDonorScreen')}
         >
-          <Text style={styles.buttonIcon}>🩸</Text>
-          <Text style={styles.buttonText}>My Donations</Text>
+          <Text style={styles.buttonIcon}>📱</Text>
+          <Text style={styles.buttonText}>My QR Code</Text>
         </TouchableOpacity>
         
         <TouchableOpacity 
@@ -135,12 +135,12 @@ export default function DonorDashboard({ navigation, route }) {
           onPress={() => navigation.navigate('DonorScore')}
         >
           <Text style={styles.buttonIcon}>⭐</Text>
-          <Text style={styles.buttonText}>Donor Score</Text>
+          <Text style={styles.buttonText}>Sanjivani Points</Text>
         </TouchableOpacity>
         
         <TouchableOpacity 
           style={styles.gridButton}
-          onPress={() => navigation.navigate('ChatbotScreen')}
+          onPress={() => navigation.navigate('ChatBot')}
         >
           <Text style={styles.buttonIcon}>🤖</Text>
           <Text style={styles.buttonText}>Ask Raktveer</Text>
@@ -148,10 +148,10 @@ export default function DonorDashboard({ navigation, route }) {
         
         <TouchableOpacity 
           style={styles.gridButton}
-          onPress={() => navigation.navigate('YourProfile')}
+          onPress={() => navigation.navigate('MyDonations')}
         >
-          <Text style={styles.buttonIcon}>👤</Text>
-          <Text style={styles.buttonText}>Your Profile</Text>
+          <Text style={styles.buttonIcon}>🩸</Text>
+          <Text style={styles.buttonText}>My Donations</Text>
         </TouchableOpacity>
       </View>
 

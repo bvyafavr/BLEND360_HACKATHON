@@ -8,12 +8,15 @@ import ChatbotScreen from './screens/ChatbotScreen';
 import CompleteProfileScreen from './screens/CompleteProfileScreen';
 import DashboardScreen from './screens/DashboardScreen';
 import DonorDashboard from './screens/DonorDashboard';
-// import DonorScore from './screens/DonorScore';
+import DonorScore from './screens/DonorScore';
 import HomeScreen from './screens/HomeScreen';
 import HospitalDashboard from './screens/HospitalDashboard';
+import HospitalQRScanner from './screens/HospitalQRScanner';
+import MyDonations from './screens/MyDonations';
 import MyRequestsScreen from './screens/MyRequestsScreen';
 import NearbyDonorsScreen from './screens/NearbyDonorsScreen';
 import OTPAuthScreen from './screens/OTPAuthScreen';
+import QRDonorScreen from './screens/QRDonorScreen';
 import RequestBloodScreen from './screens/RequestBloodScreen';
 
 // Create User Context
@@ -86,6 +89,26 @@ export default function App() {
             name="NearbyDonors"
             component={NearbyDonorsScreen}
             options={{ title: 'Nearby Donors', headerShown: false }}
+          />
+          <Stack.Screen
+            name="DonorScore"
+            component={DonorScore}
+            options={{ title: 'Sanjivani Points', headerShown: false }}
+          />
+          <Stack.Screen
+            name="QRDonorScreen"
+            component={QRDonorScreen}
+            options={{ title: 'My QR Code', headerShown: false }}
+          />
+          <Stack.Screen
+            name="HospitalQRScanner"
+            component={HospitalQRScanner}
+            options={{ title: 'QR Scanner', headerShown: false }}
+          />
+          <Stack.Screen
+            name="MyDonations"
+            component={MyDonations}
+            options={{ title: 'My Donations', headerShown: false }}
           />
         </Stack.Navigator>
       </NavigationContainer>
